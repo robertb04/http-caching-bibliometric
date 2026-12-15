@@ -1,0 +1,56 @@
+---
+title: "Search and Screening"
+---
+
+## Search and screening flow
+
+![](site_data/figures/adapted_prisma_flow.png){fig-alt="Adapted search and screening flow showing Q1 and Q2 results, distinct EIDs, audit coverage, duplicate reconciliation, and retained, excluded, and review outcomes"}
+
+The diagram is based on the general reporting approach of PRISMA 2020 [@page2021prisma], but it has been adapted to match the information available in the screening workbook. Individual decisions are recorded for 187 of the 412 distinct EIDs, so the diagram does not represent a complete screening of every search result.
+
+## Search-result and screening counts
+
+| Quantity | Count | Meaning |
+|---|---:|---|
+| Q1 export rows | 334 | Rows in the first Scopus export |
+| Q2 export rows | 85 | Rows in the second Scopus export |
+| Query-result appearances | 419 | Total rows before removing overlap between the exports |
+| Overlapping EIDs | 7 | EIDs present in both exports |
+| Distinct query EIDs | 412 | Unique EIDs across Q1 and Q2 |
+| Audit decision rows | 191 | Rows in the screening workbook |
+| Distinct EIDs in audit | 187 | Unique EIDs represented in those rows |
+| Repeated EID rows in audit | 4 | Rows repeating an EID already in the audit |
+| EIDs without an individual decision | 225 | Distinct query EIDs not represented in the audit |
+| Unique works with a screening outcome | 185 | Count after duplicate and DOI matching |
+| Retained corpus | 178 | 14 CORE and 164 RELATED records |
+
+## Screening decisions
+
+```{r}
+#| label: screening-decisions
+#| echo: false
+library(readr)
+library(knitr)
+decisions <- read_csv("site_data/tables/prisma_decision_breakdown.csv", show_col_types = FALSE)
+kable(decisions, digits = 1,
+      caption = "Screening decisions recorded in the 191 audit rows")
+```
+
+The percentages in this table use the 191 audit rows as the denominator. They include rows labelled `DUPLICATE`, so they are not percentages of the 412 distinct search results or of the 185 unique works.
+
+## Duplicate records and final selection
+
+The workbook marks six rows as duplicates. Four repeat an EID already present in the audit. The other two have different EIDs but share a DOI with an existing record. After these records are matched to their canonical entries, the audit represents 185 unique works:
+
+- 14 CORE
+- 164 RELATED
+- 5 EXCLUDE
+- 2 REVIEW
+
+The final corpus contains the 178 CORE and RELATED records. The two REVIEW records are not included.
+
+## Records without an individual decision
+
+The two searches returned 412 distinct EIDs, but the workbook contains individual decisions for only 187. The remaining 225 EIDs have no recorded screening decision. They are not counted as excluded, because the available files do not show that they were assessed.
+
+For this reason, the 178-record set is a curated exploratory corpus rather than the result of a complete systematic screening of all search results. The flow diagram shows the records and decisions documented in the project files [@page2021prisma; @page2021prismaelaboration].

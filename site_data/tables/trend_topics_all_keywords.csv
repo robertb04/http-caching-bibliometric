@@ -1,0 +1,28 @@
+item,freq,year_q1,year_med,year_q3
+world wide web,15,2015,2015,2016
+social networking (online),10,2015,2015,2015
+classification,6,2015,2015,2016
+hit ratio,8,2016,2016,2019
+least recently used,8,2016,2016,2018
+mobile telecommunication systems,8,2016,2016,2017
+web caching,47,2016,2017,2020
+proxy caches,24,2016,2017,2018
+cache replacement,14,2016,2017,2020
+websites,41,2016,2018,2020
+cache memory,33,2016,2018,2020
+web services,14,2017,2018,2020
+web cache,36,2017,2019,2022
+http,27,2016,2019,2021
+lfu,7,2017,2019,2020
+content delivery network,9,2017,2020,2020
+efficiency,9,2016,2020,2020
+web caching systems,7,2018,2020,2021
+cache,7,2018,2021,2022
+web-page,5,2015,2021,2022
+cached data,3,2020,2021,2022
+performance,9,2016,2022,2023
+cache control,3,2020,2022,2023
+large-scales,3,2020,2022,2023
+machine-learning,3,2022,2023,2024
+caching technique,2,2022,2023,2024
+visualization,2,2023,2023,2023

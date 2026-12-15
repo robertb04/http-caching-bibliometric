@@ -1,0 +1,65 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+  - index.qmd
+  - methodology.qmd
+  - results.qmd
+  - screening.qmd
+  - reproducibility.qmd
+  - data-availability.qmd
+  - references.qmd
+  - methodology/index.qmd
+  - methodology/00_setup.md
+  - methodology/01_validate_inputs.md
+  - methodology/02_build_corpus.md
+  - methodology/03_bibliometric_analysis.md
+  - methodology/04_conceptual_analysis.md
+  - methodology/04_thematic_map_diagnostics.md
+  - methodology/05_prisma_flow.md
+  - methodology/06_final_audit_export.md
+  - methodology/reproduction-steps.md
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+bibliography: references.bib
+website:
+  search: true
+  title: 'Web and HTTP Caching: Bibliometric Study'
+  description: A reproducible bibliometric exploration of Web and HTTP caching research published between
+    2015 and 2024.
+  navbar:
+    background: primary
+    foreground: light
+    left:
+    - text: Overview
+      href: index.qmd
+    - text: Methodology
+      href: methodology.qmd
+    - text: Results
+      href: results.qmd
+    - text: Screening
+      href: screening.qmd
+    - text: Reproducibility
+      href: reproducibility.qmd
+    - text: Script documentation
+      href: methodology/index.qmd
+    - text: Data availability
+      href: data-availability.qmd
+    - text: References
+      href: references.qmd
+  page-footer:
+    center: Bibliometric analysis of Web and HTTP caching research, 2015–2024
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true

@@ -1,0 +1,41 @@
+# RStudio and R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Local environment files and credentials
+.Renviron
+.env
+.env.*
+
+# renv local libraries and temporary state (keep renv.lock, renv/activate.R,
+# and renv/settings.json)
+renv/library/
+renv/staging/
+renv/cellar/
+renv/local/
+renv/python/
+renv/sandbox/
+renv/lock/
+
+# Source Scopus files and record-level working data — keep instructions only
+/data/raw/*
+!/data/raw/.gitkeep
+!/data/raw/README.md
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Analysis outputs are generated locally and may contain record-level metadata
+/outputs/
+
+# Quarto generated files
+/.quarto/
+/_freeze/
+/_site/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+**/*.quarto_ipynb

@@ -1,0 +1,66 @@
+body {
+  line-height: 1.62;
+}
+
+.quarto-title-block .quarto-title .title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+#quarto-content {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+h3 {
+  margin-top: 1.55rem;
+}
+
+.figure {
+  margin: 1.5rem 0 1.8rem;
+}
+
+.figure img {
+  height: auto;
+  border-radius: 0.3rem;
+}
+
+.figure .figure-caption {
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+  margin-top: 0.45rem;
+}
+
+table {
+  font-size: 0.94rem;
+}
+
+thead th {
+  white-space: normal;
+}
+
+.callout {
+  margin-top: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+pre code {
+  white-space: pre;
+}
+
+@media (max-width: 768px) {
+  #quarto-content {
+    padding-inline: 0.8rem;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

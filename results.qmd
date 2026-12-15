@@ -1,0 +1,191 @@
+---
+title: "Results"
+---
+
+## Descriptive bibliometric profile
+
+The results describe the **178 publications** retained for this study: 14 CORE records and 164 RELATED records. Since most of the set provides broader context, the figures below are not a profile of HTTP/API response caching alone.
+
+### Corpus indicators
+
+```{r}
+#| label: corpus-indicators
+#| echo: false
+library(readr)
+library(dplyr)
+library(knitr)
+summary_tbl <- read_csv("site_data/tables/corpus_summary.csv", show_col_types = FALSE)
+summary_tbl |>
+  filter(metric %in% c(
+    "Publications", "Distinct source titles", "Total Scopus citations in export",
+    "Mean citations per publication", "Median citations per publication", "Corpus h-index",
+    "Publications with DOI", "Publications with Author Keywords", "Publications with Index Keywords"
+  )) |>
+  transmute(Indicator = metric, Value = value) |>
+  kable(digits = 2, align = c("l", "r"), caption = "Descriptive indicators for the retained corpus")
+```
+
+The 178 publications appear across 147 source titles. In the Scopus export used for this analysis, they have 1,670 citations in total, with a mean of 9.38 and a median of 3. The corpus h-index is 20. These citation figures describe the export used in the study and may have changed since it was downloaded.
+
+### Annual publication output
+
+```{r}
+#| label: annual-output
+#| fig-cap: "Annual publication counts in the retained corpus, 2015–2024."
+#| fig-width: 9
+#| fig-height: 4.5
+annual <- read_csv("site_data/tables/annual_publications.csv", show_col_types = FALSE)
+ggplot2::ggplot(annual, ggplot2::aes(x = Year, y = Documents)) +
+  ggplot2::geom_col() +
+  ggplot2::scale_x_continuous(breaks = annual$Year) +
+  ggplot2::labs(x = "Publication year", y = "Documents") +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+```
+
+The largest number of records in a year is 33 (2015), while the smallest is 5 (2023). The 2024 count is 13. These figures describe the publications retained in this study; they should not be taken as publication totals for the whole field.
+
+### Document types
+
+```{r}
+#| label: document-types
+#| echo: false
+doc_types <- read_csv("site_data/tables/document_types.csv", show_col_types = FALSE)
+kable(doc_types, caption = "Document types in the retained corpus")
+```
+
+Conference papers account for 116 of 178 records (65.2%), and journal articles account for 56 (31.5%). Book chapters and reviews contribute three records each (1.7% each).
+
+### Most productive authors and publication sources
+
+```{r}
+#| label: relevant-authors
+#| echo: false
+authors <- read_csv("site_data/tables/most_relevant_authors.csv", show_col_types = FALSE)
+kable(head(authors, 10), caption = "Ten most productive authors by document count")
+```
+
+```{r}
+#| label: relevant-sources
+#| echo: false
+sources <- read_csv("site_data/tables/most_relevant_sources.csv", show_col_types = FALSE)
+kable(head(sources, 10), caption = "Ten most represented publication sources by document count")
+```
+
+The tables rank authors and sources by the number of records in this corpus. They show publication activity in this dataset, rather than citation impact.
+
+## Keyword profile
+
+### Author Keywords
+
+```{r}
+#| label: author-keywords
+#| echo: false
+author_kw <- read_csv("site_data/tables/author_keyword_frequency_top20.csv", show_col_types = FALSE)
+kable(author_kw, caption = "Twenty most frequent author keywords")
+```
+
+“Web caching” (32 records) and “web cache” (23 records) are the most frequent author keywords in the retained corpus. Other recurring author keywords include caching, cache replacement, LFU, application-level caching, classification, LRU, proxy, and hit rate.
+
+### All Keywords
+
+```{r}
+#| label: all-keywords
+#| echo: false
+all_kw <- read_csv("site_data/tables/all_keyword_frequency_top30.csv", show_col_types = FALSE)
+kable(head(all_kw, 20), caption = "Twenty most frequent terms in the merged All Keywords field")
+```
+
+The merged All Keywords field is used for the conceptual analysis. The most frequent terms are “web caching” (47 records), “websites” (41), “web cache” (36), “cache memory” (33), “HTTP” (27), and “proxy caches” (24). Similar phrases are kept separate because no thesaurus or synonym merging was applied.
+
+## Trend Topics
+
+Trend Topics were calculated for `KW_Merged` over 2015–2024, with a minimum term frequency of two and three terms per year.
+
+![](site_data/figures/trend_topics_all_keywords.png){fig-alt="Bibliometrix Trend Topics plot for merged keywords in the retained corpus, 2015 to 2024"}
+
+The accompanying table records the frequency and first quartile, median, and third quartile year for each displayed topic. For example, “web caching” has a median year of 2017 (frequency 47), “web cache” has a median year of 2019 (frequency 36), “HTTP” has a median year of 2019 (frequency 27), and “machine-learning” has a median year of 2023 (frequency 3). The median year shows when a term is centred in this dataset. It does not, by itself, show that the topic grew or declined across the whole field.
+
+```{r}
+#| label: trend-topic-table
+#| echo: false
+trend <- read_csv("site_data/tables/trend_topics_all_keywords.csv", show_col_types = FALSE)
+trend |>
+  arrange(desc(freq), item) |>
+  slice_head(n = 12) |>
+  transmute(Keyword = item, Frequency = freq, `Year Q1` = year_q1,
+            `Median year` = year_med, `Year Q3` = year_q3) |>
+  kable(caption = "Selected Trend Topics with frequency and temporal quartiles")
+```
+
+## Primary Thematic Map
+
+The main Thematic Map uses 250 merged keywords and Walktrap clustering. It produced 15 clusters, with one representative label shown for each cluster (seed 1234). Here, `n = 250` is the number of terms considered, not the number of clusters.
+
+![](site_data/figures/thematic_map_all_keywords.png){fig-alt="Primary Bibliometrix thematic map based on all merged keywords, 250 terms and Walktrap clustering"}
+
+The horizontal axis shows centrality, or how strongly a theme connects to other themes. The vertical axis shows density, or how developed the links within a theme are. The four quadrants are commonly described as motor, niche, emerging or declining, and basic themes [@aria2017bibliometrix]. The map alone cannot tell whether a theme in the lower-left quadrant is emerging or declining.
+
+### Primary map parameters
+
+```{r}
+#| label: thematic-map-parameters
+#| echo: false
+map_parameters <- read_csv("site_data/tables/thematic_map_parameters.csv", show_col_types = FALSE)
+map_parameters |>
+  filter(parameter %in% c("field", "n", "minfreq", "cluster", "n.labels", "seed",
+                          "number_of_clusters", "documents_in_corpus",
+                          "minimum_absolute_term_frequency")) |>
+  transmute(Parameter = parameter, Value = value) |>
+  kable(caption = "Primary Thematic Map settings")
+```
+
+### Cluster summary
+
+```{r}
+#| label: thematic-cluster-summary
+#| echo: false
+clusters <- read_csv("site_data/tables/thematic_cluster_summary.csv", show_col_types = FALSE)
+kable(clusters, digits = 2, caption = "The 15 clusters returned by the primary Thematic Map")
+```
+
+In this map, “web caching” and “cache memory” appear among the basic themes. “Mobile telecommunication systems,” “learning systems,” “least frequently used,” “cache replacement,” and “cache servers” appear among the motor themes. “Semantic web” and “interpolation” are examples of more specialised themes in the niche quadrant. These labels describe patterns in the keyword network; they do not rank the quality or importance of the research.
+
+## Thematic Evolution
+
+The Thematic Evolution analysis compares two periods, 2015–2018 and 2019–2024. It uses up to 150 terms, a minimum frequency of two, and Louvain clustering.
+
+### Period 1 — 2015–2018
+
+![](site_data/figures/thematic_evolution_period_1.png){fig-alt="Thematic map for the first Thematic Evolution period, 2015 to 2018"}
+
+### Period 2 — 2019–2024
+
+![](site_data/figures/thematic_evolution_period_2.png){fig-alt="Thematic map for the second Thematic Evolution period, 2019 to 2024"}
+
+Each period map shows the themes found in that part of the dataset. The Sankey diagram below connects themes between the two periods. Hover over the nodes and flows to see their details. These links are descriptive and should not be read as proof of a continuous or causal development.
+
+### Interactive thematic evolution
+
+The interactive Sankey diagram shows how the themes are linked between 2015–2018 and 2019–2024.
+
+<div class="interactive-figure" style="width: 100%; margin: 1rem 0 1.5rem 0;">
+  <iframe
+    src="site_data/figures/thematic_evolution_sankey.html"
+    title="Interactive Sankey diagram of thematic evolution from 2015–2018 to 2019–2024"
+    loading="lazy"
+    width="100%"
+    height="540"
+    style="display: block; width: 100%; height: 540px; border: 1px solid var(--bs-border-color, #dee2e6); border-radius: 0.4rem; background: #ffffff;"
+  ></iframe>
+</div>
+
+Additional maps using 50, 100, and 150 terms were also generated to compare the results under different settings. They are kept with the analysis outputs, while this page focuses on the main 250-term map.
+
+## Interpretation and limitations
+
+The results cover a wider area of Web caching than HTTP response caching for Web APIs alone. This reflects the composition of the corpus: 14 CORE publications and 164 RELATED publications. Findings about HTTP/API response caching should therefore be discussed mainly in relation to the CORE group.
+
+Institutional rankings are not reported because the affiliation data in the export did not support a consistent ranking method.
+
+The results depend on the way the corpus was selected, Scopus coverage, keyword indexing, and the export used for the analysis. They should be read in that context.

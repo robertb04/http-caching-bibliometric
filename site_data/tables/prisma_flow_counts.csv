@@ -1,0 +1,19 @@
+metric,count,interpretation
+Q1 query-result records,334,Raw records returned by Q1.
+Q2 query-result records,85,Raw records returned by Q2.
+Total raw query-result appearances,419,Q1 plus Q2 before cross-query de-duplication.
+Overlapping EIDs between Q1 and Q2,7,The same Scopus EID appeared in both query exports.
+Distinct EIDs across both queries,412,Union of Scopus EIDs from Q1 and Q2.
+Screening audit decision rows,191,Rows in All_191_Decisions; rows are not all unique EIDs.
+Distinct EIDs represented in screening audit,187,Unique Scopus EIDs present in the screening audit.
+Repeated EID rows inside screening audit,4,Extra audit rows whose EID repeats within the audit.
+Distinct query EIDs not represented in screening audit,225,Unique Scopus EIDs from the query union with no EID row in the audit.
+Rows marked DUPLICATE in audit,6,Audit rows whose decision is DUPLICATE.
+DUPLICATE rows with same EID as canonical record,4,Duplicate decision rows that repeat the canonical Scopus EID.
+DUPLICATE rows with alternate EID but same DOI,2,Duplicate decision rows with a different EID but matching canonical DOI.
+Unique works with a screening outcome,185,CORE + RELATED + EXCLUDE + REVIEW after duplicate handling.
+CORE,14,Directly relevant publications retained in the corpus.
+RELATED,164,Adjacent publications retained in the corpus.
+EXCLUDE,5,Records excluded during screening.
+REVIEW,2,Records requiring further review; not included in the retained corpus.
+Retained exploratory corpus (CORE + RELATED),178,The 178 unique records analysed in Bibliometrix.

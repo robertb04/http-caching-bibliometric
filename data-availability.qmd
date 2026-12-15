@@ -1,0 +1,19 @@
+---
+title: "Data Availability"
+---
+
+## Scopus records
+
+The bibliographic records for this study were downloaded from Scopus through university access. The original exports, screening workbook, and full record-level dataset are kept with the local project files and are not included in the website.
+
+The public pages use summary tables and figures prepared from the analysis. The university's Scopus access terms also apply to material derived from the database, so those terms should be checked before the repository or website is shared publicly.
+
+## What is available here
+
+The website includes the search queries saved with the project, the screening counts, summary bibliometric indicators, keyword frequencies, and thematic figures. It does not include the full list of publications or their abstracts and cited references.
+
+## Limits of the dataset
+
+The final corpus contains 178 records: 14 CORE and 164 RELATED. The screening workbook has no individual decision for 225 of the 412 distinct EIDs returned by the two searches. These records are not counted as excluded. The results therefore describe the retained corpus, not every record returned by Scopus.
+
+Citation counts reflect the Scopus export used for the analysis and may change over time. Institutional affiliation rankings are not included because the available affiliation data did not support a consistent ranking method.

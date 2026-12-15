@@ -1,0 +1,10 @@
+check,reference_value,observed_value,matches_reference
+Corpus records,178,178,TRUE
+Distinct source titles,147,147,TRUE
+Total Scopus citations,1670,1670,TRUE
+Mean citations (rounded to 2 decimals),9.38,9.38,TRUE
+Median citations,3,3,TRUE
+Corpus h-index,20,20,TRUE
+Hasslinger F documents,7,7,TRUE
+Hasslinger G documents,7,7,TRUE
+Ntougias K documents,6,6,TRUE

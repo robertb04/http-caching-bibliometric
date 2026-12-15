@@ -1,0 +1,137 @@
+---
+title: "Methodology"
+---
+
+## Research scope
+
+This study looks at Scopus-indexed publications on Web and HTTP caching published between 2015 and 2024. The searches cover HTTP caching and related topics such as browser and proxy caching, REST/API response caching, cache freshness, invalidation, consistency, and revalidation.
+
+The final set contains two groups:
+
+- **CORE (14 records):** papers directly related to HTTP or Web response caching, HTTP cache headers and validators, REST/Web API caching, or browser and shared-cache behaviour affecting response reuse, latency, or correctness.
+- **RELATED (164 records):** papers on adjacent topics such as Web, proxy, browser, CDN, edge, and content caching, cache replacement and prefetching, Web application caching, and cache security or consistency.
+
+The two groups are analysed together for the broader bibliometric overview, but they are kept separate when discussing evidence specifically about HTTP/API response caching.
+
+## Database and search limits
+
+Both searches were run in **Scopus** using the `TITLE-ABS-KEY` fields (title, abstract, and keywords). The search limits were:
+
+- Publication years: 2015–2024 (`PUBYEAR > 2014 AND PUBYEAR < 2025`)
+- Language: English
+- Document types: article (`ar`), conference paper (`cp`), book chapter (`ch`), and review (`re`)
+
+The query strings below are the versions saved with the project. The available export files and screening workbook do not show the exact dates on which the searches were run.
+
+## Query 1 — HTTP and Web caching
+
+```sql
+TITLE-ABS-KEY(
+   "HTTP caching" OR "HTTP cache"
+   OR "HTTP response caching"
+   OR "web caching" OR "web cache"
+   OR "browser cache"
+   OR "web proxy cache"
+   OR "application-level caching"
+   OR "REST API caching"
+   OR "RESTful API caching"
+   OR "API response caching"
+   OR "Cache-Control"
+   OR "If-None-Match"
+   OR "If-Modified-Since"
+)
+AND PUBYEAR > 2014
+AND PUBYEAR < 2025
+AND LIMIT-TO(LANGUAGE, "English")
+AND (
+   LIMIT-TO(DOCTYPE, "ar")
+   OR LIMIT-TO(DOCTYPE, "cp")
+   OR LIMIT-TO(DOCTYPE, "ch")
+   OR LIMIT-TO(DOCTYPE, "re")
+)
+```
+
+This search returned 334 records.
+
+## Query 2 — Freshness, invalidation, and consistency
+
+```sql
+TITLE-ABS-KEY(
+   (
+       "cache invalidation"
+       OR "cache consistency"
+       OR "cache freshness"
+       OR "cache revalidation"
+       OR "time to live"
+       OR TTL
+       OR (ETag AND HTTP)
+   )
+   AND
+   (HTTP OR web OR browser OR proxy OR REST OR API)
+)
+AND PUBYEAR > 2014
+AND PUBYEAR < 2025
+AND LIMIT-TO(LANGUAGE, "English")
+AND (
+   LIMIT-TO(DOCTYPE, "ar")
+   OR LIMIT-TO(DOCTYPE, "cp")
+   OR LIMIT-TO(DOCTYPE, "ch")
+   OR LIMIT-TO(DOCTYPE, "re")
+)
+```
+
+This search returned 85 records. Together, the two exports contain 419 result rows. Seven EIDs appear in both exports, leaving 412 distinct EIDs.
+
+## Search-result counts
+
+```{r}
+#| label: query-counts
+#| echo: false
+library(readr)
+library(dplyr)
+library(knitr)
+flow <- read_csv("site_data/tables/prisma_flow_counts.csv", show_col_types = FALSE)
+selected_flow <- c(
+  "Q1 query-result records", "Q2 query-result records",
+  "Total raw query-result appearances", "Overlapping EIDs between Q1 and Q2",
+  "Distinct EIDs across both queries"
+)
+flow |>
+  filter(metric %in% selected_flow) |>
+  transmute(Stage = metric, Records = count, Explanation = interpretation) |>
+  kable(caption = "Scopus search-result counts")
+```
+
+## Screening and corpus construction
+
+The screening workbook uses five labels:
+
+- **CORE:** directly relevant to HTTP/Web response caching.
+- **RELATED:** relevant to the wider Web-caching area and useful as context.
+- **EXCLUDE:** outside the scope of the study or not a substantive caching contribution.
+- **REVIEW:** not enough information was available to make a firm decision.
+- **DUPLICATE:** a repeated record matching another entry by EID or DOI.
+
+The workbook contains 191 decision rows representing 187 distinct EIDs. Four rows repeat an EID already in the audit. Two more have a different EID but share a DOI with a canonical record. After these duplicates are reconciled, 185 unique works have a screening outcome: 14 CORE, 164 RELATED, five EXCLUDE, and two REVIEW.
+
+The final corpus contains the 14 CORE and 164 RELATED records (178 in total). The combined Scopus searches returned another 225 distinct EIDs for which the workbook has no individual screening decision. These records are not counted as excluded.
+
+## Bibliometric and keyword analysis
+
+The analysis was carried out in R using Bibliometrix [@aria2017bibliometrix]. The scripts first check the source files and rebuild the 178-record corpus. They then calculate publication, author, source, and citation indicators, followed by keyword frequencies, Trend Topics, a Thematic Map, and Thematic Evolution. A final script checks the outputs and prepares the tables and figures used on this website.
+
+### Keyword processing
+
+The conceptual analyses use Bibliometrix's merged keyword field, `KW_Merged`. No custom thesaurus, synonym replacement, or stemming was applied. As a result, similar phrases can appear as separate terms (for example, “web caching” and “web cache”).
+
+### Primary Thematic Map
+
+The main map uses `KW_Merged`, `n = 250`, `minfreq = 5`, Walktrap clustering, one label per cluster, and seed 1234. In a corpus of 178 records, the frequency threshold corresponds to a minimum of two occurrences. The map contains 15 clusters. Centrality describes how strongly a theme is connected to other themes, while density describes the internal links within a theme. The quadrant names are used to describe these patterns [@aria2017bibliometrix].
+
+### Thematic Evolution
+
+The time-based analysis uses two periods: 2015–2018 and 2019–2024. It considers up to 150 terms, with a minimum frequency of two, and uses Louvain clustering. The 50-, 100-, and 150-term variants were also generated as additional checks on the effect of the selected number of terms. The main results page shows the 250-term Walktrap map and the two-period evolution analysis.
+
+## Script documentation
+
+The [script documentation](methodology/index.qmd) describes each step in more detail. The [reproduction guide](methodology/reproduction-steps.md) lists the commands in the order they are run.

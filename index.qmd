@@ -1,0 +1,88 @@
+---
+title: "Web and HTTP Caching Research"
+subtitle: "A bibliometric study, 2015–2024"
+---
+
+::: {.callout-note}
+## About the dataset
+
+The analysis covers a **curated set of 178 publications** on Web and HTTP caching. It includes 14 CORE records, which are directly relevant to HTTP or Web response caching, and 164 RELATED records, which provide context from the wider caching literature. The screening workbook contains individual decisions for 187 of the 412 distinct Scopus EIDs returned by the two searches. The other 225 records have no individual decision in the workbook, so they are not counted as excluded.
+:::
+
+## Project overview
+
+This website presents the search strategy, screening process, and main bibliometric results for publications on Web and HTTP caching from 2015 to 2024. The analysis was carried out in R using Bibliometrix [@aria2017bibliometrix].
+
+The two groups are kept separate throughout the analysis. The RELATED records describe the wider Web-caching area and are not treated as direct evidence about HTTP response caching for Web APIs.
+
+## At a glance
+
+```{r}
+#| label: overview-metrics
+#| echo: false
+library(readr)
+library(dplyr)
+library(knitr)
+summary_tbl <- read_csv("site_data/tables/corpus_summary.csv", show_col_types = FALSE)
+key_metrics <- c(
+  "Publications", "Distinct source titles", "Total Scopus citations in export",
+  "Mean citations per publication", "Median citations per publication",
+  "Corpus h-index", "Publications with DOI", "Publications with Author Keywords"
+)
+summary_tbl |>
+  filter(metric %in% key_metrics) |>
+  transmute(Measure = metric, Value = ifelse(grepl("Mean", metric), sprintf("%.2f", value), format(value, trim = TRUE, scientific = FALSE))) |>
+  kable(align = c("l", "r"), caption = "Descriptive indicators for the 178-record retained corpus")
+```
+
+## Search and screening reconciliation
+
+```{r}
+#| label: overview-screening-counts
+#| echo: false
+library(readr)
+library(dplyr)
+library(knitr)
+flow <- read_csv("site_data/tables/prisma_flow_counts.csv", show_col_types = FALSE)
+shown <- c(
+  "Q1 query-result records", "Q2 query-result records",
+  "Total raw query-result appearances", "Overlapping EIDs between Q1 and Q2",
+  "Distinct EIDs across both queries", "Distinct EIDs represented in screening audit",
+  "Distinct query EIDs not represented in screening audit",
+  "Unique works with a screening outcome",
+  "Retained exploratory corpus (CORE + RELATED)"
+)
+flow |>
+  filter(metric %in% shown) |>
+  transmute(Stage = metric, Count = count) |>
+  kable(align = c("l", "r"), caption = "Search and screening reconciliation")
+```
+
+The [Search and Screening](screening.qmd) page explains how the search results and screening decisions were counted.
+
+## Annual publication output
+
+```{r}
+#| label: annual-output-chart
+#| fig-cap: "Annual publication counts in the retained 178-record corpus."
+#| fig-width: 9
+#| fig-height: 4.5
+annual <- read_csv("site_data/tables/annual_publications.csv", show_col_types = FALSE)
+ggplot2::ggplot(annual, ggplot2::aes(x = Year, y = Documents)) +
+  ggplot2::geom_col() +
+  ggplot2::scale_x_continuous(breaks = annual$Year) +
+  ggplot2::labs(x = "Publication year", y = "Documents") +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
+```
+
+Within this retained corpus, the largest annual count is **`r paste(annual$Documents[annual$Documents == max(annual$Documents)], collapse = "/")`** records in **`r paste(annual$Year[annual$Documents == max(annual$Documents)], collapse = "/")`**; the smallest is **`r paste(annual$Documents[annual$Documents == min(annual$Documents)], collapse = "/")`** records in **`r paste(annual$Year[annual$Documents == min(annual$Documents)], collapse = "/")`**. These are counts in the curated dataset, not estimates of total field-wide publication output.
+
+## How to use this website
+
+- [Methodology](methodology.qmd) describes the Scopus searches, screening rules, and analysis settings.
+- [Results](results.qmd) presents the bibliometric and keyword analyses.
+- [Search and Screening](screening.qmd) shows how the records were counted and classified.
+- [Reproducibility](reproducibility.qmd) explains how to run the analysis.
+- [Data Availability](data-availability.qmd) describes the data used on this website.
+

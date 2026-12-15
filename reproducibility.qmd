@@ -1,0 +1,69 @@
+---
+title: "Reproducibility"
+---
+
+## Software
+
+The analysis was run with **R 4.6.2** and **Bibliometrix 5.6.0**. Package versions are recorded in `renv.lock`, which allows the R library to be restored on another computer. Quarto is used to build the website and is installed separately from R.
+
+To set up the project, open `http-caching-bibliometric.Rproj` in RStudio and run:
+
+```r
+renv::restore()
+renv::status()
+```
+
+The scripts check that their required packages are available. They do not install or update analysis packages while running.
+
+## Scripts and outputs
+
+Run the scripts from the project folder in this order:
+
+| Script | What it does | Main outputs |
+|---|---|---|
+| `00_setup.R` | Checks the project and records the R session. | `outputs/reports/session_info.txt` |
+| `01_validate_inputs.R` | Checks the Scopus exports and screening workbook. | Input validation report and manifest |
+| `02_build_corpus.R` | Builds the CORE, RELATED, and combined datasets. | Three CSV files in `data/processed/` |
+| `03_bibliometric_analysis.R` | Calculates publication, author, source, and citation indicators. | Tables and bibliometric report |
+| `04_conceptual_analysis.R` | Calculates keyword frequencies, Trend Topics, Thematic Map, and Thematic Evolution. | Figures, tables, and reports |
+| `05_prisma_flow.R` | Reconciles the search and screening counts. | Flow diagram, tables, and report |
+| `06_final_audit_export.R` | Checks the analysis outputs and refreshes the website data. | Final report, manifests, and `site_data/` |
+
+The [script documentation](methodology/index.qmd) describes the steps and their inputs and outputs.
+
+## Input files
+
+The full analysis uses two Scopus exports and the screening workbook. Place the files in `data/raw/` with these names:
+
+```text
+data/raw/Scopus_Q1_HTTP_Caching.csv
+data/raw/Scopus_Q2_Cache_Freshness.csv
+data/raw/HTTP_Caching_Final_Screening_Audit.xlsx
+```
+
+The workbook should include the `All_191_Decisions` and `Corpus_Deduplicated` sheets. The scripts check the file structure and key reference counts before building the corpus. The older file `SCOPUS_HTTP_CACHING_CORPUS.csv` is not used by the current workflow.
+
+## Run the analysis again
+
+From the RStudio Console, run `scripts/00_setup.R` through `scripts/06_final_audit_export.R` in order. Script 06 checks and exports the results produced by the earlier scripts; it does not rerun the analyses. If the input data or analysis settings change, rerun the affected scripts before running Script 06.
+
+## Build the website
+
+Quarto runs from the RStudio Terminal. From the project folder, use:
+
+```text
+quarto render
+quarto preview
+```
+
+The first command creates the website in `_site/`. The second opens a local preview in a browser. After changing analysis data or code, render the site again and check the pages that use those files.
+
+## Publish with GitHub Pages
+
+Once the repository is connected to GitHub, the website can be published with:
+
+```text
+quarto publish gh-pages
+```
+
+The [Quarto GitHub Pages guide](https://quarto.org/docs/publishing/github-pages.html) explains the setup. The original Scopus exports and record-level working files are kept outside the website; see [Data Availability](data-availability.qmd) for a short note about the data used here.
