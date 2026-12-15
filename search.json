@@ -368,7 +368,14 @@
     "href": "index.html#project-overview",
     "title": "Web and HTTP Caching Research",
     "section": "Project overview",
-    "text": "Project overview\nThis website presents the search strategy, screening process, and main bibliometric results for publications on Web and HTTP caching from 2015 to 2024. The analysis was carried out in R using Bibliometrix (Aria and Cuccurullo 2017).\nThe 14 CORE records address HTTP or Web response caching directly, while the 164 RELATED records provide context from the wider caching literature. The overall bibliometric and conceptual analyses use the combined 178-record corpus. The CORE and RELATED labels are retained to distinguish direct evidence from contextual literature. ## At a glance\n\n\n\nDescriptive indicators for the 178-record retained corpus\n\n\nMeasure\nValue\n\n\n\n\nPublications\n178.00\n\n\nDistinct source titles\n147.00\n\n\nTotal Scopus citations in export\n1670.00\n\n\nMean citations per publication\n9.38\n\n\nMedian citations per publication\n3.00\n\n\nCorpus h-index\n20.00\n\n\nPublications with DOI\n155.00\n\n\nPublications with Author Keywords\n147.00"
+    "text": "Project overview\nThis website presents the search strategy, screening process, and main bibliometric results for publications on Web and HTTP caching from 2015 to 2024. The analysis was carried out in R using Bibliometrix (Aria and Cuccurullo 2017).\nThe 14 CORE records address HTTP or Web response caching directly, while the 164 RELATED records provide context from the wider caching literature. The overall bibliometric and conceptual analyses use the combined 178-record corpus. The CORE and RELATED labels are retained to distinguish direct evidence from contextual literature."
+  },
+  {
+    "objectID": "index.html#at-a-glance",
+    "href": "index.html#at-a-glance",
+    "title": "Web and HTTP Caching Research",
+    "section": "At a glance",
+    "text": "At a glance\n\n\n\nDescriptive indicators for the 178-record retained corpus\n\n\nMeasure\nValue\n\n\n\n\nPublications\n178.00\n\n\nDistinct source titles\n147.00\n\n\nTotal Scopus citations in export\n1670.00\n\n\nMean citations per publication\n9.38\n\n\nMedian citations per publication\n3.00\n\n\nCorpus h-index\n20.00\n\n\nPublications with DOI\n155.00\n\n\nPublications with Author Keywords\n147.00"
   },
   {
     "objectID": "index.html#search-and-screening-reconciliation",
@@ -501,21 +508,14 @@
     "href": "data-availability.html",
     "title": "Data Availability",
     "section": "",
-    "text": "The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis. Publication of these aggregate materials has been confirmed as permitted for this project."
+    "text": "The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis.\nThe website includes the search queries saved with the project, the screening counts, summary bibliometric indicators, keyword frequencies, and thematic figures. It does not include the full list of publications or their abstracts and cited references."
   },
   {
     "objectID": "data-availability.html#scopus-records",
     "href": "data-availability.html#scopus-records",
     "title": "Data Availability",
     "section": "",
-    "text": "The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis. Publication of these aggregate materials has been confirmed as permitted for this project."
-  },
-  {
-    "objectID": "data-availability.html#what-is-available-here",
-    "href": "data-availability.html#what-is-available-here",
-    "title": "Data Availability",
-    "section": "What is available here",
-    "text": "What is available here\nThe website includes the search queries saved with the project, the screening counts, summary bibliometric indicators, keyword frequencies, and thematic figures. It does not include the full list of publications or their abstracts and cited references."
+    "text": "The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis.\nThe website includes the search queries saved with the project, the screening counts, summary bibliometric indicators, keyword frequencies, and thematic figures. It does not include the full list of publications or their abstracts and cited references."
   },
   {
     "objectID": "data-availability.html#limits-of-the-dataset",
