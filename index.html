@@ -164,7 +164,6 @@ div.csl-indent {
    
   <ul>
   <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project overview</a></li>
-  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link" data-scroll-target="#at-a-glance">At a glance</a></li>
   <li><a href="#search-and-screening-reconciliation" id="toc-search-and-screening-reconciliation" class="nav-link" data-scroll-target="#search-and-screening-reconciliation">Search and screening reconciliation</a></li>
   <li><a href="#annual-publication-output" id="toc-annual-publication-output" class="nav-link" data-scroll-target="#annual-publication-output">Annual publication output</a></li>
   <li><a href="#how-to-use-this-website" id="toc-how-to-use-this-website" class="nav-link" data-scroll-target="#how-to-use-this-website">How to use this website</a></li>
@@ -210,10 +209,7 @@ div.csl-indent {
 <section id="project-overview" class="level2">
 <h2 class="anchored" data-anchor-id="project-overview">Project overview</h2>
 <p>This website presents the search strategy, screening process, and main bibliometric results for publications on Web and HTTP caching from 2015 to 2024. The analysis was carried out in R using Bibliometrix <span class="citation" data-cites="aria2017bibliometrix">(<a href="#ref-aria2017bibliometrix" role="doc-biblioref">Aria and Cuccurullo 2017</a>)</span>.</p>
-<p>The two groups are kept separate throughout the analysis. The RELATED records describe the wider Web-caching area and are not treated as direct evidence about HTTP response caching for Web APIs.</p>
-</section>
-<section id="at-a-glance" class="level2">
-<h2 class="anchored" data-anchor-id="at-a-glance">At a glance</h2>
+<p>The 14 CORE records address HTTP or Web response caching directly, while the 164 RELATED records provide context from the wider caching literature. The overall bibliometric and conceptual analyses use the combined 178-record corpus. The CORE and RELATED labels are retained to distinguish direct evidence from contextual literature.The 14 CORE records address HTTP or Web response caching directly, while the 164 RELATED records provide context from the wider caching literature. The overall bibliometric and conceptual analyses use the combined 178-record corpus. The CORE and RELATED labels are retained to distinguish direct evidence from contextual literature. ## At a glance</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -423,7 +419,7 @@ Aria, Massimo, and Corrado Cuccurullo. 2017. <span>“Bibliometrix: An r-Tool fo
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/robertb04\.github\.io\/http-caching-bibliometric\/");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
