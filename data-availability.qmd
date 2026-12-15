@@ -4,9 +4,7 @@ title: "Data Availability"
 
 ## Scopus records
 
-The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis. Publication of these aggregate materials has been confirmed as permitted for this project.
-
-## What is available here
+The bibliographic records for this study were downloaded from Scopus through university access. The original Scopus exports, screening workbook, and full record-level dataset are not included in the public repository or website. The public pages contain aggregated summary tables and figures prepared from the analysis.
 
 The website includes the search queries saved with the project, the screening counts, summary bibliometric indicators, keyword frequencies, and thematic figures. It does not include the full list of publications or their abstracts and cited references.
 

@@ -14,6 +14,7 @@ The analysis covers a **curated set of 178 publications** on Web and HTTP cachin
 This website presents the search strategy, screening process, and main bibliometric results for publications on Web and HTTP caching from 2015 to 2024. The analysis was carried out in R using Bibliometrix [@aria2017bibliometrix].
 
 The 14 CORE records address HTTP or Web response caching directly, while the 164 RELATED records provide context from the wider caching literature. The overall bibliometric and conceptual analyses use the combined 178-record corpus. The CORE and RELATED labels are retained to distinguish direct evidence from contextual literature.
+
 ## At a glance
 
 ```{r}
