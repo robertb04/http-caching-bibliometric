@@ -55,7 +55,7 @@ Script 06 checks the results from the earlier scripts and refreshes `site_data/`
 
 ## Data note
 
-The original Scopus exports, screening workbook, and full record-level corpus are kept outside the public repository. The website uses summary tables and figures prepared from the analysis. These materials are derived from Scopus, so the university's Scopus subscription terms should be checked before the repository or website is made public.
+The original Scopus exports, screening workbook, and full record-level corpus are kept outside the public repository. The website uses aggregated summary tables and figures prepared from the analysis. The publication of these aggregate materials has been confirmed as permitted for this project.
 
 ## Publish the website
 
